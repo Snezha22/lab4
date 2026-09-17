@@ -46,7 +46,10 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+uint32_t i=0;
+uint32_t a=0;
+uint16_t port;
+uint16_t pin = 12;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -72,6 +75,7 @@ int main(void)
   /* USER CODE END 1 */
 /* USER CODE BEGIN Boot_Mode_Sequence_0 */
   int32_t timeout;
+
 /* USER CODE END Boot_Mode_Sequence_0 */
 
 /* USER CODE BEGIN Boot_Mode_Sequence_1 */
@@ -119,16 +123,55 @@ Error_Handler();
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
-
+ a=0;
+ i=0;
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+	  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin,
+	  	  GPIO_PIN_SET);
+	  HAL_GPIO_WritePin(LED_2_GPIO_Port, LED_2_Pin,
+	  	  GPIO_PIN_SET);
+	  HAL_GPIO_WritePin(LED_3_GPIO_Port, LED_3_Pin,
+	  GPIO_PIN_SET);
+	  HAL_GPIO_WritePin(LED_4_GPIO_Port, LED_4_Pin,
+	  GPIO_PIN_SET);
+	  HAL_Delay(500);
+      if(a==0)
+	 {
+    	i = pin - 12 ;
+       	port = (uint16_t)((0x1000)*(1<<i));
+	 }
+      else {
+    	  i = 15 - pin;
+    	  port = (uint16_t)((0x8000)/(1<<i));
+      }
 
 
-      if(HAL_GPIO_ReadPin(but_GPIO_Port,but_Pin)==1)
+	  HAL_GPIO_TogglePin(GPIOI,port);
+	  HAL_Delay(500);
+	  HAL_GPIO_TogglePin(GPIOI,port);
+	  HAL_Delay(500);
+
+
+	   if(a==0)
+	   {
+		 if(pin<15){pin++;}
+		 else{ pin=12;}
+	   }
+	   else if(a==1)
+		 {
+			 if(pin>12){pin--;}
+			 else{ pin=15;}
+
+	    }
+
+
+
+      /*if(HAL_GPIO_ReadPin(but_GPIO_Port,but_Pin)==1)
       {
       HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin,
 	  GPIO_PIN_RESET);
@@ -179,7 +222,7 @@ Error_Handler();
     	  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin,
     	  GPIO_PIN_SET);
     	  HAL_Delay(500);
-		}
+		}*/
 
     /* USER CODE END WHILE */
 
@@ -264,7 +307,7 @@ static void MX_GPIO_Init(void)
 
   /*Configure GPIO pin : but_Pin */
   GPIO_InitStruct.Pin = but_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(but_GPIO_Port, &GPIO_InitStruct);
 
@@ -274,6 +317,10 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOI, &GPIO_InitStruct);
+
+  /* EXTI interrupt init*/
+  HAL_NVIC_SetPriority(EXTI15_10_IRQn, 0, 0);
+  HAL_NVIC_EnableIRQ(EXTI15_10_IRQn);
 
 }
 

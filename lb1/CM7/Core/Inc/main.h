@@ -60,6 +60,7 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define but_Pin GPIO_PIN_13
 #define but_GPIO_Port GPIOC
+#define but_EXTI_IRQn EXTI15_10_IRQn
 #define GREEN_LED_Pin GPIO_PIN_12
 #define GREEN_LED_GPIO_Port GPIOI
 #define LED_2_Pin GPIO_PIN_13
