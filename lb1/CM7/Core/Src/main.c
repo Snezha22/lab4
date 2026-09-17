@@ -73,7 +73,10 @@ static void MX_GPIO_Init(void);
 int main(void)
 {
   /* USER CODE BEGIN 1 */
-
+	Pin_PulseTypeDef FirstStr;
+	FirstStr.Pins = 12;
+	FirstStr.Pulse = 1000;
+	FirstStr.Pause = 1000;
   /* USER CODE END 1 */
 /* USER CODE BEGIN Boot_Mode_Sequence_0 */
   int32_t timeout;
@@ -142,16 +145,7 @@ Error_Handler();
 
   while (1)
   {
-	  /*
-      if(a==0)
-	 {
-    	i = pin - 12 ;
-       	port = (uint16_t)((0x1000)*(1<<i));
-	 }
-      else {
-    	  i = 15 - pin;
-    	  port = (uint16_t)((0x8000)/(1<<i));
-      }*/
+	  MakePulse(&FirstStr);
 
 	  for(i=0;i<4;i++)
 	{
@@ -169,72 +163,7 @@ Error_Handler();
   }
 
 
-	   /*if(a==0)
-	   {
-		 if(pin<15){pin++;}
-		 else{ pin=12;}
-	   }
-	   else if(a==1)
-		 {
-			 if(pin>12){pin--;}
-			 else{ pin=15;}
 
-	    }*/
-
-
-
-      /*if(HAL_GPIO_ReadPin(but_GPIO_Port,but_Pin)==1)
-      {
-      HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin,
-	  GPIO_PIN_RESET);
-	  HAL_Delay(500);
-      HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin,
-	  GPIO_PIN_SET);
-	  HAL_Delay(500);
-	  HAL_GPIO_WritePin(LED_2_GPIO_Port, LED_2_Pin,
-	  GPIO_PIN_RESET);
-	  HAL_Delay(500);
-	  HAL_GPIO_WritePin(LED_2_GPIO_Port, LED_2_Pin,
-	  GPIO_PIN_SET);
-	  HAL_GPIO_WritePin(LED_3_GPIO_Port, LED_3_Pin,
-	  GPIO_PIN_RESET);
-	  HAL_Delay(500);
-	  HAL_GPIO_WritePin(LED_3_GPIO_Port, LED_3_Pin,
-	  GPIO_PIN_SET);
-	  HAL_Delay(500);
-	  HAL_GPIO_WritePin(LED_4_GPIO_Port, LED_4_Pin,
-	  GPIO_PIN_RESET);
-	  HAL_Delay(500);
-	  HAL_GPIO_WritePin(LED_4_GPIO_Port, LED_4_Pin,
-	  GPIO_PIN_SET);
-	  HAL_Delay(500);
-      }
-      else if (HAL_GPIO_ReadPin(but_GPIO_Port,but_Pin)== 0)
-		{
-    	  HAL_GPIO_WritePin(LED_4_GPIO_Port, LED_4_Pin,
-    	  GPIO_PIN_RESET);
-    	  HAL_Delay(500);
-    	  HAL_GPIO_WritePin(LED_4_GPIO_Port, LED_4_Pin,
-    	  GPIO_PIN_SET);
-    	  HAL_Delay(500);
-    	  HAL_GPIO_WritePin(LED_3_GPIO_Port, LED_3_Pin,
-    	  GPIO_PIN_RESET);
-    	  HAL_Delay(500);
-    	  HAL_GPIO_WritePin(LED_3_GPIO_Port, LED_3_Pin,
-    	  GPIO_PIN_SET);
-    	  HAL_GPIO_WritePin(LED_2_GPIO_Port, LED_2_Pin,
-    	  GPIO_PIN_RESET);
-    	  HAL_Delay(500);
-    	  HAL_GPIO_WritePin(LED_2_GPIO_Port, LED_2_Pin,
-    	  GPIO_PIN_SET);
-    	  HAL_Delay(500);
-    	  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin,
-    	  GPIO_PIN_RESET);
-    	  HAL_Delay(500);
-    	  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin,
-    	  GPIO_PIN_SET);
-    	  HAL_Delay(500);
-		}*/
 
     /* USER CODE END WHILE */
 
@@ -354,6 +283,11 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
   UNUSED(GPIO_Pin);
 
 
+}
+void MakePulse(Pin_PulseTypeDef* str)
+{
+GPIOI->ODR|=1<<str->Pins;
+HAL_Delay(str->Pulse);
 }
 /* USER CODE END 4 */
 

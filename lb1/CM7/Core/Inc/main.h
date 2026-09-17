@@ -54,6 +54,7 @@ extern "C" {
 void Error_Handler(void);
 
 /* USER CODE BEGIN EFP */
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin);
 
 /* USER CODE END EFP */
 
@@ -70,7 +71,13 @@ void Error_Handler(void);
 #define LED_4_Pin GPIO_PIN_15
 #define LED_4_GPIO_Port GPIOI
 /* USER CODE BEGIN Private defines */
-void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin);
+typedef struct
+{
+uint8_t Pins;
+uint16_t Pulse;
+uint16_t Pause;
+}Pin_PulseTypeDef;
+void MakePulse(Pin_PulseTypeDef* str);
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus
