@@ -47,6 +47,8 @@
 
 /* USER CODE BEGIN PV */
 uint32_t i=0;
+uint32_t z=1;
+uint32_t t=10;
 uint32_t a=0;
 uint16_t port;
 uint16_t pin = 12;
@@ -129,9 +131,7 @@ Error_Handler();
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  while (1)
-  {
-	  HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin,
+        HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin,
 	  	  GPIO_PIN_SET);
 	  HAL_GPIO_WritePin(LED_2_GPIO_Port, LED_2_Pin,
 	  	  GPIO_PIN_SET);
@@ -139,7 +139,10 @@ Error_Handler();
 	  GPIO_PIN_SET);
 	  HAL_GPIO_WritePin(LED_4_GPIO_Port, LED_4_Pin,
 	  GPIO_PIN_SET);
-	  HAL_Delay(500);
+
+  while (1)
+  {
+	  /*
       if(a==0)
 	 {
     	i = pin - 12 ;
@@ -148,16 +151,25 @@ Error_Handler();
       else {
     	  i = 15 - pin;
     	  port = (uint16_t)((0x8000)/(1<<i));
-      }
+      }*/
 
-
+	  for(i=0;i<4;i++)
+	{
+	  port = (uint16_t)((0x1000)*(1<<i));
 	  HAL_GPIO_TogglePin(GPIOI,port);
-	  HAL_Delay(500);
+
+	}HAL_Delay(z) ;
+	  for(i=0;i<4;i++)
+	{
+	  port = (uint16_t)((0x1000)*(1<<i));
 	  HAL_GPIO_TogglePin(GPIOI,port);
-	  HAL_Delay(500);
 
 
-	   if(a==0)
+	}  HAL_Delay(t);
+  }
+
+
+	   /*if(a==0)
 	   {
 		 if(pin<15){pin++;}
 		 else{ pin=12;}
@@ -167,7 +179,7 @@ Error_Handler();
 			 if(pin>12){pin--;}
 			 else{ pin=15;}
 
-	    }
+	    }*/
 
 
 
@@ -230,7 +242,7 @@ Error_Handler();
 
   }
   /* USER CODE END 3 */
-}
+
 
 /**
   * @brief System Clock Configuration
@@ -325,7 +337,24 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{
+	if(a==0)
+	{
+		z+=1;
+		t-=1;
+		if(z==10)
+		{
+			z = 1;
+			t=10;
+			a=1;
+		}
+	}
 
+  UNUSED(GPIO_Pin);
+
+
+}
 /* USER CODE END 4 */
 
 /**

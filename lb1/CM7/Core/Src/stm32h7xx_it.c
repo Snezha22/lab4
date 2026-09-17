@@ -207,24 +207,9 @@ void EXTI15_10_IRQHandler(void)
 {
   /* USER CODE BEGIN EXTI15_10_IRQn 0 */
 
-	/*if(i<8)
-	{
-      uint16_t port = ((uint16_t)(0x1000))*(2^i);
-      HAL_GPIO_TogglePin(GPIOI,port);
-	  if(i==4)
-     {
-    	 HAL_GPIO_TogglePin(GPIOI,(uint16_t)(0x8000));
-     }
-     else if((4<i) && (i<8))
-     {
-    	 uint16_t portt = ((uint16_t)(0x8000));
 
-    	 HAL_GPIO_TogglePin(GPIOI,portt);
-     }
-     i++;
-	}*/
 
-	a^=1;
+
 
   /* USER CODE END EXTI15_10_IRQn 0 */
   HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_13);
