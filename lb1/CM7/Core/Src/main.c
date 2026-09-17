@@ -48,7 +48,7 @@
 /* USER CODE BEGIN PV */
 uint32_t i=0;
 uint32_t z=1;
-uint32_t t=10;
+uint32_t t=20;
 uint32_t a=0;
 uint16_t port;
 uint16_t pin = 12;
@@ -77,6 +77,8 @@ int main(void)
 	FirstStr.Pins = 12;
 	FirstStr.Pulse = 1000;
 	FirstStr.Pause = 1000;
+	FirstStr.Num = 4;
+	FirstStr.GPIOx = GPIOI;
   /* USER CODE END 1 */
 /* USER CODE BEGIN Boot_Mode_Sequence_0 */
   int32_t timeout;
@@ -130,24 +132,31 @@ Error_Handler();
   /* USER CODE BEGIN 2 */
  a=0;
  i=0;
+ LL_GPIO_SetPinMode(GPIOI, LL_GPIO_PIN_15, LL_GPIO_MODE_OUTPUT);
+ LL_GPIO_SetPinSpeed(GPIOI, LL_GPIO_PIN_15,  LL_GPIO_SPEED_FREQ_LOW);
+ LL_GPIO_SetPinOutputType(GPIOI, LL_GPIO_PIN_15, LL_GPIO_OUTPUT_PUSHPULL);
+ LL_GPIO_SetPinPull(GPIOI, LL_GPIO_PIN_15, LL_GPIO_PULL_NO);
+
+ LL_GPIO_SetPinMode(GPIOI, LL_GPIO_PIN_13, LL_GPIO_MODE_OUTPUT);
+ LL_GPIO_SetPinSpeed(GPIOI, LL_GPIO_PIN_13,  LL_GPIO_SPEED_FREQ_LOW);
+ LL_GPIO_SetPinOutputType(GPIOI, LL_GPIO_PIN_13, LL_GPIO_OUTPUT_PUSHPULL);
+ LL_GPIO_SetPinPull(GPIOI, LL_GPIO_PIN_13, LL_GPIO_PULL_NO);
+
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-        HAL_GPIO_WritePin(GREEN_LED_GPIO_Port, GREEN_LED_Pin,
-	  	  GPIO_PIN_SET);
-	  HAL_GPIO_WritePin(LED_2_GPIO_Port, LED_2_Pin,
-	  	  GPIO_PIN_SET);
-	  HAL_GPIO_WritePin(LED_3_GPIO_Port, LED_3_Pin,
-	  GPIO_PIN_SET);
-	  HAL_GPIO_WritePin(LED_4_GPIO_Port, LED_4_Pin,
-	  GPIO_PIN_SET);
+
 
   while (1)
   {
-	  MakePulse(&FirstStr);
-
-	  for(i=0;i<4;i++)
+	  //MakePulse(&FirstStr);
+	 /* LL_GPIO_ResetOutputPin(GPIOI, LL_GPIO_PIN_13|LED_4_Pin);
+      HAL_Delay(1000);
+	  LL_GPIO_SetOutputPin(GPIOI, LL_GPIO_PIN_13|LED_4_Pin);
+      HAL_Delay(1000);*/
+	 /* for(i=0;i<4;i++)
 	{
 	  port = (uint16_t)((0x1000)*(1<<i));
 	  HAL_GPIO_TogglePin(GPIOI,port);
@@ -159,9 +168,24 @@ Error_Handler();
 	  HAL_GPIO_TogglePin(GPIOI,port);
 
 
-	}  HAL_Delay(t);
-  }
+	}
+  }*/
+	      LL_GPIO_TogglePin(GPIOI, LL_GPIO_PIN_12| LL_GPIO_PIN_13|LL_GPIO_PIN_14|LL_GPIO_PIN_15);
+		  HAL_Delay(z) ;
+		  LL_GPIO_TogglePin(GPIOI, LL_GPIO_PIN_12| LL_GPIO_PIN_13|LL_GPIO_PIN_14|LL_GPIO_PIN_15);
+		  HAL_Delay(t) ;
 
+		  if(z<20)
+		   {
+
+		    z+=1;
+		    t-=1;
+           }
+		    else
+		    {
+		     z = 1;
+		     t=20;
+		    }
 
 
 
@@ -169,7 +193,7 @@ Error_Handler();
 
     /* USER CODE BEGIN 3 */
 
-  }
+  }}
   /* USER CODE END 3 */
 
 
@@ -235,33 +259,23 @@ void SystemClock_Config(void)
   */
 static void MX_GPIO_Init(void)
 {
-  GPIO_InitTypeDef GPIO_InitStruct = {0};
+  LL_GPIO_InitTypeDef GPIO_InitStruct = {0};
 
   /* GPIO Ports Clock Enable */
-  __HAL_RCC_GPIOA_CLK_ENABLE();
-  __HAL_RCC_GPIOC_CLK_ENABLE();
-  __HAL_RCC_GPIOI_CLK_ENABLE();
-  __HAL_RCC_GPIOH_CLK_ENABLE();
+  LL_AHB4_GRP1_EnableClock(LL_AHB4_GRP1_PERIPH_GPIOA);
+  LL_AHB4_GRP1_EnableClock(LL_AHB4_GRP1_PERIPH_GPIOI);
+  LL_AHB4_GRP1_EnableClock(LL_AHB4_GRP1_PERIPH_GPIOH);
 
-  /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOI, GREEN_LED_Pin|LED_2_Pin|LED_3_Pin|LED_4_Pin, GPIO_PIN_RESET);
+  /**/
+  LL_GPIO_ResetOutputPin(GPIOI, LL_GPIO_PIN_12|LL_GPIO_PIN_14);
 
-  /*Configure GPIO pin : but_Pin */
-  GPIO_InitStruct.Pin = but_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(but_GPIO_Port, &GPIO_InitStruct);
-
-  /*Configure GPIO pins : GREEN_LED_Pin LED_2_Pin LED_3_Pin LED_4_Pin */
-  GPIO_InitStruct.Pin = GREEN_LED_Pin|LED_2_Pin|LED_3_Pin|LED_4_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
-  GPIO_InitStruct.Pull = GPIO_NOPULL;
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GPIOI, &GPIO_InitStruct);
-
-  /* EXTI interrupt init*/
-  HAL_NVIC_SetPriority(EXTI15_10_IRQn, 0, 0);
-  HAL_NVIC_EnableIRQ(EXTI15_10_IRQn);
+  /**/
+  GPIO_InitStruct.Pin = LL_GPIO_PIN_12|LL_GPIO_PIN_14;
+  GPIO_InitStruct.Mode = LL_GPIO_MODE_OUTPUT;
+  GPIO_InitStruct.Speed = LL_GPIO_SPEED_FREQ_LOW;
+  GPIO_InitStruct.OutputType = LL_GPIO_OUTPUT_PUSHPULL;
+  GPIO_InitStruct.Pull = LL_GPIO_PULL_NO;
+  LL_GPIO_Init(GPIOI, &GPIO_InitStruct);
 
 }
 
@@ -270,8 +284,10 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 {
 	if(a==0)
 	{
+
 		z+=1;
 		t-=1;
+
 		if(z==10)
 		{
 			z = 1;
@@ -286,8 +302,15 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 }
 void MakePulse(Pin_PulseTypeDef* str)
 {
-GPIOI->ODR|=1<<str->Pins;
-HAL_Delay(str->Pulse);
+	for(int c=0;c<str->Num;c++)
+	{
+	 str->GPIOx->ODR|=1<<str->Pins;
+     HAL_Delay(str->Pulse);
+     str->GPIOx->ODR &= ~(1 << str->Pins);
+	 HAL_Delay(str->Pause);
+	}
+
+
 }
 /* USER CODE END 4 */
 

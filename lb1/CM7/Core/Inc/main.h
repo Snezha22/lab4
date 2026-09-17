@@ -29,6 +29,15 @@ extern "C" {
 
 /* Includes ------------------------------------------------------------------*/
 #include "stm32h7xx_hal.h"
+#include "stm32h7xx_ll_system.h"
+#include "stm32h7xx_ll_gpio.h"
+#include "stm32h7xx_ll_exti.h"
+#include "stm32h7xx_ll_bus.h"
+#include "stm32h7xx_ll_cortex.h"
+#include "stm32h7xx_ll_rcc.h"
+#include "stm32h7xx_ll_utils.h"
+#include "stm32h7xx_ll_pwr.h"
+#include "stm32h7xx_ll_dma.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -59,23 +68,14 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define but_Pin GPIO_PIN_13
-#define but_GPIO_Port GPIOC
-#define but_EXTI_IRQn EXTI15_10_IRQn
-#define GREEN_LED_Pin GPIO_PIN_12
-#define GREEN_LED_GPIO_Port GPIOI
-#define LED_2_Pin GPIO_PIN_13
-#define LED_2_GPIO_Port GPIOI
-#define LED_3_Pin GPIO_PIN_14
-#define LED_3_GPIO_Port GPIOI
-#define LED_4_Pin GPIO_PIN_15
-#define LED_4_GPIO_Port GPIOI
 /* USER CODE BEGIN Private defines */
 typedef struct
 {
 uint8_t Pins;
 uint16_t Pulse;
 uint16_t Pause;
+uint16_t Num;
+GPIO_TypeDef *GPIOx;
 }Pin_PulseTypeDef;
 void MakePulse(Pin_PulseTypeDef* str);
 /* USER CODE END Private defines */
