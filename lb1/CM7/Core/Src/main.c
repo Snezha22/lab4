@@ -184,7 +184,7 @@ Error_Handler();
 		    else
 		    {
 		     z = 1;
-		     t=20;
+
 		    }
 
 
