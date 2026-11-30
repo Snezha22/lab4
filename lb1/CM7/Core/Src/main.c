@@ -52,6 +52,9 @@ uint32_t t=20;
 uint32_t a=0;
 uint16_t port;
 uint16_t pin = 12;
+
+int i_am_masha = 7;
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
